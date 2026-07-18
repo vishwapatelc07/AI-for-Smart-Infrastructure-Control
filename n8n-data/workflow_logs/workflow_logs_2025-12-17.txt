@@ -1,0 +1,40 @@
+[2025-12-17T07:34:09.556Z] Tool: Sftp_status | Command: ls | Output: Failed to list local machine files. | Error: Timed out while waiting for handshake
+[2025-12-17T07:34:48.058Z] Tool: Sftp_status | Command: ls | Output: Failed to list local machine files. | Error: Timed out while waiting for handshake
+[2025-12-17T08:48:32.913Z] Tool: Docker_tool | Command: systemctl is-active nginx | Output: NGINX is not running. Website is unavailable. | Error: 
+[2025-12-17T09:05:24.981Z] Tool: Docker_tool | Command: systemctl is-active nginx | Output: NGINX is not running. Website is unavailable. | Error: 
+[2025-12-17T09:50:54.350Z] Raw AI Output: [Used tools: Tool: Ftp_status, Input: {}, Result: [{"response":"There was an error: \"Timed out while waiting for handshake\""}]] [
+  {
+    "toolName": "Ftp_status",
+    "command": "ls",
+    "output": "Failed to list local machine files.",
+    "error": ""
+  }
+]
+[2025-12-17T09:50:54.350Z] Raw AI Output: [Used tools: Tool: Ftp_status, Input: {}, Result: [{"response":"There was an error: \"Timed out while waiting for handshake\""}]] [
+  {
+    "toolName": "Ftp_status",
+    "command": "ls",
+    "output": "Failed to list local machine files.",
+    "error": ""
+  }
+]
+[2025-12-17T09:56:42.909Z] Tool: Web_server_Status | Command: systemctl is-active nginx | Output: NGINX is not running. Website is unavailable. | Error: 
+[2025-12-17T09:58:05.702Z] Tool: Ftp_status | Command: sftp -o StrictHostKeyChecking=no vishwa@192.168.56.103 <<< $'ls' | Output: SFTP server operation failed. | Error: 
+[2025-12-17T09:59:16.379Z] Tool: Ftp_status | Command: ls | Output: Failed to list local machine files. | Error: 
+[2025-12-17T11:33:38.353Z] Tool: Docker_tool | Command: systemctl is-active nginx | Output: Website is UP. | Error: 
+[2025-12-17T11:33:38.353Z] Tool: Docker_tool | Command: curl -i http://localhost | Output: Website is UP. | Error: 
+[2025-12-17T11:37:40.315Z] Tool: Sftp_status | Command: ls | Output: Local machine files:
+Desktop
+diy.txt
+Documents
+Downloads
+file.txt
+ftp
+Music
+Pictures
+Public
+sample
+sampleftp.txt
+snap
+Templates
+Videos | Error: 

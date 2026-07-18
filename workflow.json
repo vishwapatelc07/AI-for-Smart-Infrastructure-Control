@@ -1,0 +1,192 @@
+{
+  "name": "VM Nginx + Website Status Chatbot",
+  "nodes": [
+    {
+      "id": "1",
+      "name": "Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 1,
+      "position": [200, 300],
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "check-nginx",
+        "responseMode": "lastNode",
+        "responseData": "allEntries"
+      }
+    },
+    {
+      "id": "2",
+      "name": "Check Nginx (SSH)",
+      "type": "n8n-nodes-base.ssh",
+      "typeVersion": 1,
+      "position": [450, 300],
+      "credentials": {
+        "ssh": {
+          "id": "YOUR_SSH_CREDENTIAL_ID",
+          "name": "Your SSH Credential"
+        }
+      },
+      "parameters": {
+        "command": "systemctl is-active nginx"
+      }
+    },
+    {
+      "id": "3",
+      "name": "Is Nginx Active?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 1,
+      "position": [700, 300],
+      "parameters": {
+        "conditions": {
+          "string": [
+            {
+              "value1": "={{$node[\"Check Nginx (SSH)\"].json[\"stdout\"]}}",
+              "operation": "contains",
+              "value2": "active"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "4",
+      "name": "Check Website (HTTP)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 1,
+      "position": [950, 250],
+      "parameters": {
+        "url": "http://VM_IP:PORT",
+        "method": "GET",
+        "responseFormat": "string"
+      }
+    },
+    {
+      "id": "5",
+      "name": "Nginx DOWN Reply",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 1,
+      "position": [950, 350],
+      "parameters": {
+        "values": {
+          "string": [
+            {
+              "name": "reply",
+              "value": "Nginx is DOWN"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "6",
+      "name": "AI Agent Summary",
+      "type": "n8n-nodes-base.ai",
+      "typeVersion": 1,
+      "position": [1200, 300],
+      "parameters": {
+        "model": "ollama",
+        "input": "You are a monitoring assistant. The JSON input contains:\n- nginx_status: {{$json[\"nginx_status\"]}}\n- website_status: {{$json[\"website_status\"]}}\nGenerate a short, human-readable message about whether Nginx is running and if the website is responding."
+      }
+    },
+    {
+      "id": "7",
+      "name": "Set Success Data",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 1,
+      "position": [1200, 150],
+      "parameters": {
+        "values": {
+          "string": [
+            {
+              "name": "nginx_status",
+              "value": "active"
+            },
+            {
+              "name": "website_status",
+              "value": "={{$node[\"Check Website (HTTP)\"].json[\"body\"]}}"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Check Nginx (SSH)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check Nginx (SSH)": {
+      "main": [
+        [
+          {
+            "node": "Is Nginx Active?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Is Nginx Active?": {
+      "main": [
+        [
+          {
+            "node": "Set Success Data",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Nginx DOWN Reply",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set Success Data": {
+      "main": [
+        [
+          {
+            "node": "Check Website (HTTP)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check Website (HTTP)": {
+      "main": [
+        [
+          {
+            "node": "AI Agent Summary",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Nginx DOWN Reply": {
+      "main": [
+        [
+          {
+            "node": "AI Agent Summary",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {},
+  "id": "vm-nginx-http-ai-chat",
+  "description": "Workflow that checks Nginx and website in VM and returns a friendly status message via AI Agent."
+}

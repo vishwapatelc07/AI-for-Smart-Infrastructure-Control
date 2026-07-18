@@ -1,0 +1,76 @@
+[2025-12-19T07:13:33.576Z] Tool: Web_server_Status | Command: whoami | Output: terry | Error: 
+[2025-12-19T07:13:33.576Z] Tool: Web_server_Status | Command: systemctl is-active nginx | Output: active | Error: 
+[2025-12-19T07:13:33.576Z] Tool: Web_server_Status | Command: curl -i http://localhost | Output: Website is UP. | Error: 
+[2025-12-19T10:18:37.904Z] Tool: Web_server_Status | Command: whoami | Output: terry | Error: 
+[2025-12-19T10:18:37.904Z] Tool: Web_server_Status | Command: systemctl is-active nginx | Output: active | Error: 
+[2025-12-19T10:18:37.904Z] Tool: Web_server_Status | Command: curl -i http://localhost | Output: Website is UP. | Error: 
+[2025-12-19T10:36:21.503Z] Tool: Ftp_status | Command: whoami | Output: terry | Error: bash: line 1: cd: /files: No such file or directory
+[2025-12-19T10:36:21.503Z] Tool: Ftp_status | Command: sftp -o StrictHostKeyChecking=no terry@192.168.56.103 <<< $'ls' | Output:  | Error: bash: line 1: cd: /files: No such file or directory
+Permission denied, please try again.
+Permission denied, please try again.
+terry@192.168.56.103: Permission denied (publickey,password).
+Connection closed.  
+Connection closed
+[2025-12-19T10:36:58.136Z] Tool: Ftp_status | Command: whoami | Output: terry | Error: bash: line 1: cd: /files: No such file or directory
+[2025-12-19T10:36:58.136Z] Tool: Ftp_status | Command: ls | Output: Desktop
+diy.txt
+Documents
+Downloads
+Music
+Pictures
+Public
+snap
+Templates
+terry.txt
+tik.txt
+Videos | Error: bash: line 1: cd: /files: No such file or directory
+[2025-12-19T10:56:26.568Z] Tool: Samba_server_status | Command: whoami | Output: terry | Error: 
+[2025-12-19T10:56:26.568Z] Tool: Samba_server_status | Command: smbclient -L 192.168.56.104 -U terry -N | Output: Sharename       Type      Comment
+	---------       ----      -------
+	print$          Disk      Printer Drivers
+	SharedVM        Disk      
+	IPC$            IPC       IPC Service (server1 server (Samba, Ubuntu))
+SMB1 disabled -- no workgroup available | Error: 
+[2025-12-19T11:04:13.606Z] Tool: Web_server_Status | Command: whoami | Output: terry | Error: 
+[2025-12-19T11:04:13.606Z] Tool: Web_server_Status | Command: systemctl is-active nginx | Output: active | Error: 
+[2025-12-19T11:04:13.606Z] Tool: Web_server_Status | Command: curl -i http://localhost | Output: Website is UP. | Error: 
+[2025-12-19T11:07:10.186Z] Tool: Web_server_Status | Command: whoami | Output: terry | Error: 
+[2025-12-19T11:07:10.186Z] Tool: Web_server_Status | Command: systemctl is-active nginx | Output: active | Error: 
+[2025-12-19T11:07:10.186Z] Tool: Web_server_Status | Command: curl -i http://localhost | Output: Website is UP. | Error: 
+[2025-12-19T11:08:23.801Z] Tool: Ftp_status | Command: whoami | Output: terry | Error: bash: line 1: cd: /files: No such file or directory
+[2025-12-19T11:08:23.801Z] Tool: Ftp_status | Command: sftp terry@192.168.56.103 <<< $'put terry.txt' | Output:  | Error: bash: line 1: cd: /files: No such file or directory
+Permission denied, please try again.
+Permission denied, please try again.
+terry@192.168.56.103: Permission denied (publickey,password).
+Connection closed.  
+Connection closed
+[2025-12-19T11:09:58.484Z] Tool: Ftp_status | Command: whoami | Output: terry | Error: bash: line 1: cd: /files: No such file or directory
+[2025-12-19T11:09:58.484Z] Tool: Ftp_status | Command: sftp terry@192.168.56.103 <<< $'put terry.txt' | Output:  | Error: bash: line 1: cd: /files: No such file or directory
+Permission denied, please try again.
+Permission denied, please try again.
+terry@192.168.56.103: Permission denied (publickey,password).
+Connection closed.  
+Connection closed
+[2025-12-19T11:10:35.362Z] Tool: Ftp_status | Command: whoami | Output: terry | Error: bash: line 1: cd: /files: No such file or directory
+[2025-12-19T11:10:35.362Z] Tool: Ftp_status | Command: sftp terry@192.168.56.103 <<< $'put diy.txt' | Output:  | Error: bash: line 1: cd: /files: No such file or directory
+Permission denied, please try again.
+Permission denied, please try again.
+terry@192.168.56.103: Permission denied (publickey,password).
+Connection closed.  
+Connection closed
+[2025-12-19T11:11:57.535Z] Tool: Ftp_status | Command: whoami | Output: terry | Error: bash: line 1: cd: /files: No such file or directory
+[2025-12-19T11:11:57.535Z] Tool: Ftp_status | Command: sftp terry@192.168.56.103 <<< $'put diy.txt' | Output:  | Error: bash: line 1: cd: /files: No such file or directory
+Permission denied, please try again.
+Permission denied, please try again.
+terry@192.168.56.103: Permission denied (publickey,password).
+Connection closed
+[2025-12-19T11:15:05.950Z] Tool: Ftp_status | Command: whoami | Output: terry | Error: bash: line 1: cd: /files: No such file or directory
+[2025-12-19T11:15:05.950Z] Tool: Ftp_status | Command: sftp terry@192.168.56.103 <<< $'put diy.txt' | Output:  | Error: bash: line 1: cd: /files: No such file or directory
+Permission denied, please try again.
+Permission denied, please try again.
+terry@192.168.56.103: Permission denied (publickey,password).
+Connection closed.  
+Connection closed
+[2025-12-19T11:34:52.495Z] Tool: Ftp_status | Command: whoami | Output: terry | Error: bash: line 1: cd: /files: No such file or directory
+[2025-12-19T11:34:52.495Z] Tool: Ftp_status | Command: sftp terry@192.168.56.103 <<< $'put diy.txt' | Output: Uploading diy.txt to /home/terry/diy.txt | Error: bash: line 1: cd: /files: No such file or directory
+Connected to 192.168.56.103.

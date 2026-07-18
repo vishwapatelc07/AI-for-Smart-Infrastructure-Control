@@ -1,0 +1,154 @@
+[2025-12-22T05:01:09.254Z] Tool: Docker_tool | Command: whoami | Output: terry | Error: 
+[2025-12-22T05:01:09.254Z] Tool: Docker_tool | Command: systemctl is-active nginx | Output: active | Error: 
+[2025-12-22T05:01:09.254Z] Tool: Docker_tool | Command: curl -i http://localhost | Output: Website is UP. | Error: 
+[2025-12-22T05:02:17.256Z] Tool: Ftp_status | Command: whoami | Output: terry | Error: bash: line 1: cd: /files: No such file or directory
+[2025-12-22T05:02:17.256Z] Tool: Ftp_status | Command: ls | Output: Desktop
+diy.txt
+Documents
+Downloads
+Music
+Pictures
+Public
+snap
+Templates
+terry.txt
+tik.txt
+Videos | Error: bash: line 1: cd: /files: No such file or directory
+[2025-12-22T05:03:16.158Z] Tool: Ftp_status | Command: whoami | Output: terry | Error: bash: line 1: cd: /files: No such file or directory
+[2025-12-22T05:03:16.158Z] Tool: Ftp_status | Command: sftp terry@192.168.56.103 <<< $'put diy.txt' | Output: Uploading diy.txt to /home/terry/diy.txt | Error: bash: line 1: cd: /files: No such file or directory
+Connected to 192.168.56.103.
+[2025-12-22T05:04:27.422Z] Tool: Ftp_status | Command: whoami | Output: terry | Error: bash: line 1: cd: /files: No such file or directory
+[2025-12-22T05:04:27.422Z] Tool: Ftp_status | Command: sftp terry@192.168.56.103 <<< $'get tik.txt' | Output: Fetching /home/terry/tik.txt to tik.txt | Error: bash: line 1: cd: /files: No such file or directory
+Connected to 192.168.56.103.
+[2025-12-22T05:05:16.949Z] Tool: Samba_server_status | Command: whoami | Output: terry | Error: 
+[2025-12-22T05:05:16.949Z] Tool: Samba_server_status | Command: smbclient -L 192.168.56.104 -U terry -N | Output: Sharename       Type      Comment
+	---------       ----      -------
+	print$          Disk      Printer Drivers
+	SharedVM        Disk      
+	IPC$            IPC       IPC Service (server1 server (Samba, Ubuntu))
+SMB1 disabled -- no workgroup available | Error: 
+[2025-12-22T05:07:08.529Z] Tool: Samba_server_status | Command: whoami | Output: terry | Error: 
+[2025-12-22T05:07:08.529Z] Tool: Samba_server_status | Command: smbclient //192.168.56.104/SharedVM -U terry -N -c "lcd /home/terry; put terry.txt" | Output: File terry.txt uploaded successfully. | Error: 
+[2025-12-22T05:08:01.824Z] Tool: Samba_server_status | Command: whoami | Output: terry | Error: 
+[2025-12-22T05:08:01.824Z] Tool: Samba_server_status | Command: smbclient //192.168.56.104/SharedVM -U terry -N -c "get test.txt  /home/terry/test.txt" | Output: File downloaded successfully. | Error: 
+[2025-12-22T05:08:33.855Z] Tool: Ntp_sync_status | Command: whoami | Output: terry | Error: 
+[2025-12-22T05:08:33.855Z] Tool: Ntp_sync_status | Command: chronyc tracking | Output: Reference ID    : 566B64F5 (86.107.100.245)
+Stratum         : 6
+Ref time (UTC)  : Mon Dec 22 05:06:51 2025
+System time     : 0.001065167 seconds slow of NTP time
+Last offset     : -0.000035262 seconds
+RMS offset      : 0.025298661 seconds
+Frequency       : 486.912 ppm fast
+Residual freq   : -0.131 ppm
+Skew            : 9.856 ppm
+Root delay      : 0.122968093 seconds
+Root dispersion : 0.006152086 seconds
+Update interval : 129.5 seconds
+Leap status     : Normal | Error: 
+[2025-12-22T05:08:33.855Z] Tool: Ntp_sync_status | Command: sudo chronyc clients | Output: Hostname                      NTP   Drop Int IntL Last     Cmd   Drop Int  Last
+===============================================================================
+192.168.56.103                 19      0   6   -     0       0      0   -     -
+localhost.localdomain           0      0   -   -     -       1      0   -     2 | Error: 
+[2025-12-22T05:17:17.586Z] Tool: Sftp_status | Command: whoami | Output: terry | Error: 
+[2025-12-22T05:17:17.586Z] Tool: Sftp_status | Command: sftp -o StrictHostKeyChecking=no terry@192.168.56.103 <<< $'ls' | Output: SFTP server is reachable. | Error: 
+[2025-12-22T05:19:04.158Z] Tool: Samba_server_status | Command: whoami | Output: terry | Error: 
+[2025-12-22T05:19:04.158Z] Tool: Samba_server_status | Command: smbclient -L 192.168.56.104 -U terry -N | Output: Samba server is reachable. | Error: 
+[2025-12-22T05:26:46.954Z] Tool: Machine_status | Command: whoami | Output: terry | Error: 
+[2025-12-22T05:26:46.954Z] Tool: Machine_status | Command: ping -c 1 192.168.56.101 | Output: 192.168.56.101: DOWN | Error: 
+[2025-12-22T05:26:46.954Z] Tool: Machine_status | Command: ping -c 1 192.168.56.102 | Output: 192.168.56.102: DOWN | Error: 
+[2025-12-22T05:26:46.954Z] Tool: Machine_status | Command: ping -c 1 192.168.56.103 | Output: 192.168.56.103: UP | Error: 
+[2025-12-22T05:26:46.954Z] Tool: Machine_status | Command: ping -c 1 192.168.56.104 | Output: 192.168.56.104: UP | Error: 
+[2025-12-22T05:26:46.954Z] Tool: Machine_status | Command: ping -c 1 192.168.56.105 | Output: 192.168.56.105: DOWN | Error: 
+[2025-12-22T05:26:46.954Z] Tool: Machine_status | Command: ping -c 1 192.168.56.106 | Output: 192.168.56.106: DOWN | Error: 
+[2025-12-22T05:26:46.954Z] Tool: Machine_status | Command: ping -c 1 192.168.56.107 | Output: 192.168.56.107: DOWN | Error: 
+[2025-12-22T05:26:46.954Z] Tool: Machine_status | Command: ping -c 1 192.168.56.108 | Output: 192.168.56.108: DOWN | Error: 
+[2025-12-22T05:26:46.954Z] Tool: Machine_status | Command: ping -c 1 192.168.56.109 | Output: 192.168.56.109: DOWN | Error: 
+[2025-12-22T05:26:46.954Z] Tool: Machine_status | Command: ping -c 1 192.168.56.110 | Output: 192.168.56.110: DOWN | Error: 
+[2025-12-22T05:28:02.349Z] Tool: Samba_server_status | Command: whoami | Output: terry | Error: 
+[2025-12-22T05:28:02.349Z] Tool: Samba_server_status | Command: smbclient -L 192.168.56.104 -U terry -N | Output: Sharename       Type      Comment
+	---------       ----      -------
+	print$          Disk      Printer Drivers
+	SharedVM        Disk      
+	IPC$            IPC       IPC Service (server1 server (Samba, Ubuntu))
+SMB1 disabled -- no workgroup available | Error: 
+[2025-12-22T05:30:03.819Z] Tool: Samba_server_status | Command: whoami | Output: terry | Error: 
+[2025-12-22T05:30:03.819Z] Tool: Samba_server_status | Command: smbclient //192.168.56.104/SharedVM -U terry -N <<< $'ls' | Output: Try "help" to get a list of possible commands.
+  .                                   D        0  Thu Dec 18 15:50:26 2025
+  ..                                  D        0  Thu Dec 18 15:50:26 2025
+  file.txt                            A       15  Mon Dec 15 12:25:13 2025
+  test.txt                            A        6  Mon Dec 15 15:01:18 2025
+  image.png                           A   223915  Thu Dec  4 12:41:42 2025
+  terry.txt                           A       22  Mon Dec 22 10:37:00 2025
+
+		20463184 blocks of size 1024. 10238976 blocks available | Error: 
+[2025-12-22T05:30:53.696Z] Tool: Samba_server_status | Command: whoami | Output: terry | Error: 
+[2025-12-22T05:30:53.696Z] Tool: Samba_server_status | Command: smbclient //192.168.56.104/SharedVM -U terry -N <<< $'ls' | Output: Try "help" to get a list of possible commands.
+  .                                   D        0  Thu Dec 18 15:50:26 2025
+  ..                                  D        0  Thu Dec 18 15:50:26 2025
+  file.txt                            A       15  Mon Dec 15 12:25:13 2025
+  test.txt                            A        6  Mon Dec 15 15:01:18 2025
+  image.png                           A   223915  Thu Dec  4 12:41:42 2025
+  terry.txt                           A       22  Mon Dec 22 10:37:00 2025
+
+		20463184 blocks of size 1024. 10238976 blocks available | Error: 
+[2025-12-22T05:33:44.188Z] Tool: Ntp_sync_status | Command: whoami | Output: terry | Error: 
+[2025-12-22T05:33:44.188Z] Tool: Ntp_sync_status | Command: check ntp | Output:  | Error: bash: line 1: check: command not found
+[2025-12-22T05:34:56.425Z] Tool: Ntp_sync_check | Command: whoami | Output: terry | Error: 
+[2025-12-22T05:34:56.425Z] Tool: Ntp_sync_check | Command: chronyc tracking | Output: Ntp server is Reachable | Error: 
+[2025-12-22T05:34:56.425Z] Tool: Ntp_sync_check | Command: sudo chronyc clients | Output: Ntp server is Reachable | Error: 
+[2025-12-22T05:38:28.972Z] Tool: Ntp_sync_check | Command: whoami | Output: terry | Error: 
+[2025-12-22T05:38:28.972Z] Tool: Ntp_sync_check | Command: chronyc tracking | Output: NTP Tracking Status:
+- Reference Source : time.cloudflare.com
+- Reference ID     : A29FC801
+- Stratum          : 4
+- System Offset    : 0.015337569 seconds slow of NTP time
+- Last Offset      : -0.005090668 seconds
+- RMS Offset       : 0.037231680 seconds
+- Frequency Drift  : 388.179 ppm fast
+- Root Delay       : 0.182518512 seconds
+- Root Dispersion  : 0.011513276 seconds
+- Update Interval  : 65.0 seconds
+- Leap Status      : Normal
+NTP Status: HEALTHY | Error: 
+[2025-12-22T05:38:28.972Z] Tool: Ntp_sync_check | Command: sudo chronyc clients | Output: Connected NTP Clients:
+- 192.168.56.103 → NTP: 46, Drop: 0, Int: 6, IntL: -, Last: 23, Cmd: 0, Drop: 0, Int: -, Last: -
+- localhost.localdomain → NTP: 0, Drop: 0, Int: -, IntL: -, Last: -, Cmd: 3, Drop: 0, Int: 11, Last: 2 | Error: 
+[2025-12-22T05:43:29.011Z] Tool: Ftp_status | Command: whoami | Output: terry | Error: 
+[2025-12-22T05:43:29.011Z] Tool: Ftp_status | Command: sftp -o StrictHostKeyChecking=no terry@192.168.56.103 <<< $'ls' | Output: SFTP server is reachable. | Error: 
+[2025-12-22T05:45:10.953Z] Tool: Machine_status | Command: whoami | Output: terry | Error: 
+[2025-12-22T05:45:10.953Z] Tool: Machine_status | Command: ping -c 1 192.168.56.101 | Output: 192.168.56.101: DOWN | Error: 
+[2025-12-22T05:45:10.953Z] Tool: Machine_status | Command: ping -c 1 192.168.56.102 | Output: 192.168.56.102: DOWN | Error: 
+[2025-12-22T05:45:10.953Z] Tool: Machine_status | Command: ping -c 1 192.168.56.103 | Output: 192.168.56.103: UP | Error: 
+[2025-12-22T05:45:10.953Z] Tool: Machine_status | Command: ping -c 1 192.168.56.104 | Output: 192.168.56.104: UP | Error: 
+[2025-12-22T05:45:10.953Z] Tool: Machine_status | Command: ping -c 1 192.168.56.105 | Output: 192.168.56.105: DOWN | Error: 
+[2025-12-22T05:45:10.953Z] Tool: Machine_status | Command: ping -c 1 192.168.56.106 | Output: 192.168.56.106: DOWN | Error: 
+[2025-12-22T05:45:10.953Z] Tool: Machine_status | Command: ping -c 1 192.168.56.107 | Output: 192.168.56.107: DOWN | Error: 
+[2025-12-22T05:45:10.953Z] Tool: Machine_status | Command: ping -c 1 192.168.56.108 | Output: 192.168.56.108: DOWN | Error: 
+[2025-12-22T05:45:10.953Z] Tool: Machine_status | Command: ping -c 1 192.168.56.109 | Output: 192.168.56.109: DOWN | Error: 
+[2025-12-22T05:45:10.953Z] Tool: Machine_status | Command: ping -c 1 192.168.56.110 | Output: 192.168.56.110: DOWN | Error: 
+[2025-12-22T05:45:45.070Z] Tool: Ftp_status | Command: whoami | Output: terry | Error: 
+[2025-12-22T05:45:45.070Z] Tool: Ftp_status | Command: sftp terry@192.168.56.103 <<< $'put diy.txt' | Output: File 'diy.txt' uploaded successfully. | Error: 
+[2025-12-22T05:52:10.078Z] Tool: Sftp_status | Command: whoami | Output: terry | Error: 
+[2025-12-22T05:52:10.078Z] Tool: Sftp_status | Command: ls | Output: Local machine files:
+Desktop
+diy.txt
+Documents
+Downloads
+Music
+Pictures
+Public
+snap
+Templates
+terry.txt
+tik.txt
+Videos | Error: 
+[2025-12-22T07:07:37.923Z] Tool: Web_server_Status | Command: whoami | Output: terry | Error: 
+[2025-12-22T07:07:37.923Z] Tool: Web_server_Status | Command: systemctl is-active nginx | Output: active | Error: 
+[2025-12-22T07:07:37.923Z] Tool: Web_server_Status | Command: curl -i http://localhost | Output: Website is UP. | Error: 
+[2025-12-22T07:09:23.054Z] Tool: Docker_tool | Command: whoami | Output: terry | Error: 
+[2025-12-22T07:09:23.054Z] Tool: Docker_tool | Command: systemctl is-active nginx | Output: NGINX is running. Website is available. | Error: 
+[2025-12-22T07:09:23.054Z] Tool: Docker_tool | Command: curl -i http://localhost | Output: Website is UP. | Error: 
+[2025-12-22T07:10:18.214Z] Tool: Ftp_status | Command: whoami | Output: terry | Error: 
+[2025-12-22T07:10:18.214Z] Tool: Ftp_status | Command: sftp -o StrictHostKeyChecking=no terry@192.168.56.103 <<< $'ls' | Output: SFTP server is reachable. | Error: 
+[2025-12-22T07:10:53.132Z] Tool: Samba_server_status | Command: whoami | Output: terry | Error: 
+[2025-12-22T07:10:53.132Z] Tool: Samba_server_status | Command: smbclient -L 192.168.56.104 -U terry -N | Output: Samba server is reachable. | Error: 
